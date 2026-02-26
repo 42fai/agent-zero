@@ -125,6 +125,7 @@ class Settings(TypedDict):
     root_password: str
 
     rfc_auto_docker: bool
+    rfc_docker_privileged: bool
     rfc_url: str
     rfc_password: str
     rfc_port_http: int
@@ -576,6 +577,7 @@ def get_default_settings() -> Settings:
         workdir_max_lines=get_default_value("workdir_max_lines", 250),
         workdir_gitignore=get_default_value("workdir_gitignore", gitignore),
         rfc_auto_docker=get_default_value("rfc_auto_docker", True),
+        rfc_docker_privileged=get_default_value("rfc_docker_privileged", False),
         rfc_url=get_default_value("rfc_url", "localhost"),
         rfc_password="",
         rfc_port_http=get_default_value("rfc_port_http", 55080),
