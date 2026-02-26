@@ -21,6 +21,6 @@ services:
     volumes:
       - ./agent-zero:/a0
     ports:
-      - "50080:80"
+      - "50081:80"
     profiles:
       - pentesting
