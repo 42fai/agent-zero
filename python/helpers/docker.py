@@ -8,12 +8,13 @@ from python.helpers.print_style import PrintStyle
 from python.helpers.log import Log
 
 class DockerContainerManager:
-    def __init__(self, image: str, name: str, ports: Optional[dict[str, int]] = None, volumes: Optional[dict[str, dict[str, str]]] = None,logger: Log|None=None):
+    def __init__(self, image: str, name: str, ports: Optional[dict[str, int]] = None, volumes: Optional[dict[str, dict[str, str]]] = None, logger: Log|None=None, privileged: bool = False):
         self.logger = logger
         self.image = image
         self.name = name
         self.ports = ports
         self.volumes = volumes
+        self.privileged = privileged
         self.init_docker()
                 
     def init_docker(self):
@@ -86,13 +87,23 @@ class DockerContainerManager:
             PrintStyle.standard(f"Initializing docker container {self.name} for safe code execution...")
             if self.logger: self.logger.log(type="info", content=f"Initializing docker container {self.name} for safe code execution...")
 
-            self.container = self.client.containers.run(
-                self.image,
+            run_kwargs: dict = dict(
+                image=self.image,
                 detach=True,
-                ports=self.ports, # type: ignore
+                ports=self.ports,
                 name=self.name,
-                volumes=self.volumes, # type: ignore
-            ) 
+                volumes=self.volumes,
+            )
+
+            if self.privileged:
+                run_kwargs["privileged"] = True
+                run_kwargs["cap_add"] = ["ALL"]
+                run_kwargs["security_opt"] = ["seccomp=unconfined", "apparmor=unconfined"]
+                PrintStyle.standard("Container running in privileged mode with full capabilities (pentesting mode).")
+                if self.logger:
+                    self.logger.log(type="info", content="Container running in privileged mode with full capabilities (pentesting mode).")
+
+            self.container = self.client.containers.run(**run_kwargs)  # type: ignore 
             # atexit.register(self.cleanup_container)
             PrintStyle.standard(f"Started container with ID: {self.container.id}")
             if self.logger: self.logger.log(type="info", content=f"Started container with ID: {self.container.id}")

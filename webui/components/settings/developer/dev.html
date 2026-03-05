@@ -82,6 +82,21 @@
 
           <div class="field">
             <div class="field-label">
+              <div class="field-title">Docker Privileged Mode (Pentesting)</div>
+              <div class="field-description">
+                Run the Docker container in privileged mode with all Linux capabilities and no seccomp/AppArmor restrictions. Required for advanced pentesting operations (raw sockets, iptables, mount, ptrace, etc.). Only enable this when you need full root access for security testing.
+              </div>
+            </div>
+            <div class="field-control">
+              <label class="toggle">
+                <input type="checkbox" x-model="$store.settings.settings.rfc_docker_privileged" />
+                <span class="toggler"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">
               <div class="field-title">Broadcast server restart event</div>
               <div class="field-description">
                 Emit a fire-and-forget <code>server_restart</code> broadcast to clients after the server starts.

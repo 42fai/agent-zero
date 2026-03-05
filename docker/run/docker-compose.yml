@@ -6,3 +6,21 @@ services:
       - ./agent-zero:/a0
     ports:
       - "50080:80"
+
+  # Pentesting profile: full root access with all Linux capabilities.
+  # Usage: docker compose --profile pentesting up
+  agent-zero-pentesting:
+    container_name: agent-zero-pentesting
+    image: agent0ai/agent-zero:latest
+    privileged: true
+    cap_add:
+      - ALL
+    security_opt:
+      - seccomp:unconfined
+      - apparmor:unconfined
+    volumes:
+      - ./agent-zero:/a0
+    ports:
+      - "50081:80"
+    profiles:
+      - pentesting
